@@ -1,50 +1,150 @@
-# Welcome to your Expo app 👋
+# MERO Business Profile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native/Expo app that replicates a [MERO](https://mero.ro) business profile page -- the Romanian hair & beauty appointment-booking platform. Built with TypeScript, Nativewind, and TanStack React Query.
 
-## Get started
+## Prerequisites
 
-1. Install dependencies
+- [Node.js](https://nodejs.org/) (v18+)
+- [Bun](https://bun.sh/) (recommended) or npm
+- For iOS: macOS with Xcode installed
+- For Android: Android Studio with an emulator configured
+- Alternatively, install [Expo Go](https://expo.dev/go) on a physical device
+
+## Getting Started
+
+1. **Install dependencies**
 
    ```bash
-   npm install
+   bun install
    ```
 
-2. Start the app
+2. **Start the development server**
 
    ```bash
-   npx expo start
+   bun start
    ```
 
-In the output, you'll find options to open the app in a
+   This launches the Expo dev server and prints a QR code in your terminal.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+3. **Run on a platform**
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+   | Platform | Command | Requirements |
+   |----------|---------|--------------|
+   | iOS Simulator | `bun run ios` | macOS + Xcode |
+   | Android Emulator | `bun run android` | Android Studio |
+   | Physical device | Scan QR code with Expo Go | Expo Go app installed |
+   | Web | `bun run web` | None |
 
-## Get a fresh project
+## Testing the App
 
-When you're ready, run:
+The app has four screens you can interact with. Here's a walkthrough of every feature:
+
+### 1. Home Screen
+
+When the app launches you land on the home screen with the MERO logo and a **"Vezi profil"** (View Profile) button.
+
+- Tap **"Vezi profil"** to navigate to the business profile for "One Barbershop".
+
+### 2. Business Profile (`/profile/one-barbershop`)
+
+This is the main screen. It fetches real data from the MERO API.
+
+**Image Gallery** (top of the screen)
+- Swipe left/right to browse business photos.
+- Tap the **heart icon** to toggle favorite status (persisted locally).
+- Tap the **share icon** to share.
+
+**Business Info**
+- Displays the business name, star rating, and location.
+
+**Section Tabs**
+- A horizontal tab bar with: *Servicii*, *Specialisti*, *Recenzii*, *Produse*, *Contact*.
+- Tap **Recenzii** to scroll to the reviews section.
+- Scroll down and the tabs become a sticky header at the top.
+
+**Appointments Section**
+- Shows a horizontal carousel of sample appointments (mock data).
+
+**Reviews Section**
+- Displays a rating summary (average score + total count).
+- Shows the 3 most recent reviews.
+- Tap **"Vezi toate recenziile"** to open the full reviews list.
+- Tap **"Lasa o recenzie"** to leave your own review.
+
+**Your Own Review**
+- After leaving a review, it appears at the top of the reviews section.
+- Tap the **three-dot menu** on your review to edit or delete it.
+
+### 3. All Reviews (`/reviews/:pageId`)
+
+Accessed by tapping "Vezi toate recenziile" on the profile.
+
+- Shows total review count in the header.
+- Your review (if any) appears first.
+- Scroll down to load more reviews (infinite pagination).
+- Use the **three-dot menu** on your review to edit or delete.
+- Tap the **back arrow** to return to the profile.
+
+### 4. Leave a Review (`/leave-review/:pageId`)
+
+Accessed by tapping "Lasa o recenzie" or editing an existing review.
+
+- Tap the **stars** to set your rating (1-5).
+- Type your review text in the input field.
+- Tap **"Trimite recenzia"** to submit.
+- The submit button is disabled until you select at least one star.
+- When editing, your previous rating and text are pre-filled.
+- After submitting, you'll see a confirmation alert and navigate back.
+
+### Feature Checklist
+
+Use this to verify everything works:
+
+- [ ] App launches and shows the home screen
+- [ ] "Vezi profil" navigates to the profile screen
+- [ ] Profile loads business data from the MERO API (name, images, rating)
+- [ ] Image gallery swipes between photos
+- [ ] Heart icon toggles favorite (tap, close app, reopen -- it persists)
+- [ ] Section tabs scroll to the correct section
+- [ ] Sticky header appears when scrolling past the tabs
+- [ ] Reviews section shows rating summary and recent reviews
+- [ ] "Vezi toate recenziile" opens the full reviews list
+- [ ] Infinite scroll loads more reviews on the reviews list screen
+- [ ] "Lasa o recenzie" opens the review form
+- [ ] Star rating input works (tap each star)
+- [ ] Submitting a review shows a success alert
+- [ ] Your review appears on the profile and reviews list
+- [ ] Edit your review (three-dot menu > edit) pre-fills the form
+- [ ] Delete your review (three-dot menu > delete) removes it
+- [ ] Back navigation works on all screens
+
+## Linting
 
 ```bash
-npm run reset-project
+bun run lint
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Project Structure
 
-## Learn more
+```
+app/                        # Screens (file-based routing)
+  _layout.tsx               # Root layout (fonts, QueryClient)
+  index.tsx                 # Home screen
+  profile/[slug].tsx        # Business profile
+  reviews/[pageId].tsx      # All reviews (paginated)
+  leave-review/[pageId].tsx # Leave/edit a review
+components/                 # Reusable UI components
+hooks/                      # Custom React hooks
+lib/                        # API client, React Query config, storage
+types/                      # TypeScript type definitions
+utils/                      # Utility functions
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Tech Stack
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **Expo 54** with Expo Router (file-based routing)
+- **TypeScript** (strict mode)
+- **Nativewind** (Tailwind CSS for React Native)
+- **TanStack React Query v5** (data fetching & caching)
+- **AsyncStorage** (local persistence for favorites & reviews)
+- **React Native Reanimated** (animations)
